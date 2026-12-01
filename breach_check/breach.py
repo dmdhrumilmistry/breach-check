@@ -13,6 +13,7 @@ from breach_check.logger import logger, console
 from breach_check.breach_factory.base import ResultSchema
 from breach_check.breach_factory.leakcheck import LeakCheck
 from breach_check.breach_factory.hudsonrock import HudsonRock
+from breach_check.breach_factory.darkradar import DarkRadar
 
 class BreachCheckerBackendChoices(Enum):
     """
@@ -20,6 +21,7 @@ class BreachCheckerBackendChoices(Enum):
     """
     LEAKCHECK = 'leakcheck'
     HUDSONROCK = 'hudsonrock'
+    DARKRADAR = 'darkradar'
 
 class BreachChecker:
     """
@@ -62,6 +64,8 @@ class BreachChecker:
         match backend:
             case BreachCheckerBackendChoices.HUDSONROCK:
                 breachfactory = HudsonRock
+            case BreachCheckerBackendChoices.DARKRADAR:
+                breachfactory = DarkRadar
             case BreachCheckerBackendChoices.LEAKCHECK:
                 breachfactory = LeakCheck
             case _:
