@@ -85,6 +85,12 @@ Your email's silent protector: an easygoing tool that checks a list of emails fo
     breach-check -b hudsonrock -i emails.txt
     ```
 
+- Search for leakage due to info stealers using Dark Radar's free API (no API key)
+
+    ```bash
+    breach-check -b darkradar -i emails.txt
+    ```
+
 ### Open In Google Cloud Shell
 
 - Temporary Session  
